@@ -107,6 +107,14 @@
       "venue": "Concert Announcement Coming Soon",
       "city": "Red Bank, NJ",
       "whatToDoSlug": "what-to-do-in-red-bank-nj"
+    },
+    {
+      "status": "onsale",
+      "date": "2027-01-09",
+      "time": "3:00 PM",
+      "venue": "Sipe Center",
+      "city": "100 North Main Street Bridgewater, VA 22812",
+      "ticketUrl": "https://townofbridgewater.thundertix.com/performances/3296316/section/40801?event_id=270893"
     }
   ]
 }
