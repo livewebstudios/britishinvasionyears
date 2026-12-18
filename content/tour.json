@@ -60,12 +60,13 @@
       "whatToDoSlug": "what-to-do-in-bridgewater-va"
     },
     {
-      "status": "tba",
+      "status": "onsale",
       "date": "2027-04-10",
-      "time": "8:15pm",
-      "venue": "Concert Announcement Coming Soon",
+      "time": "8:00pm",
+      "venue": "Stage 954 - The Casino @ Dania Beach",
       "city": "Dania Beach, FL",
-      "whatToDoSlug": "what-to-do-in-dania-beach-fl"
+      "whatToDoSlug": "what-to-do-in-dania-beach-fl",
+      "ticketUrl": "https://tickets.completeticketsolutions.com/CDB/Online/article/britishinvasion041027"
     },
     {
       "status": "onsale",
