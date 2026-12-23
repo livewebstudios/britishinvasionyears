@@ -241,10 +241,13 @@
 
       // Turnstile lives just above the button. Empty and zero height
       // unless Cloudflare asks this visitor to tick the box.
+      // pointer-events:auto because .news-form.is-busy turns clicks off
+      // for the whole form while it waits, and the box only ever shows
+      // up during that wait.
       if (!form.querySelector('.news-turnstile')) {
         var ts = document.createElement('div');
         ts.className = 'news-turnstile';
-        ts.style.cssText = 'width:100%;display:flex;justify-content:center;';
+        ts.style.cssText = 'width:100%;display:flex;justify-content:center;pointer-events:auto;opacity:1;';
         var btn = form.querySelector('button[type="submit"]');
         form.insertBefore(ts, btn || null);
       }
