@@ -376,7 +376,7 @@
          Bell drops off Dec 20, Bridgewater Jan 10, in the visitor's time zone.
          The January newsletter links here, so Bridgewater has to be on it.
          The hrefs below are copies of ticketUrl in content/tour.json, and the
-         script refreshes them from that file by show date on load, so an edit
+         script refreshes them from that file by date and time on load, so an edit
          the band makes at /admin/ reaches this page too.
          UTM tags are left off on purpose: neither ticketing site is known to
          carry them through checkout. -->
@@ -402,10 +402,10 @@
             <div class="show-date">Saturday, Jan 9, 2027</div>
             <div class="show-venue">Sipe Center</div>
             <div class="show-addr">100 North Main Street, Bridgewater, VA 22812</div>
-            <div class="show-time">7:30 PM</div>
+            <div class="show-time">3:00 PM</div>
             <p class="pq-line">First show of 2027.</p>
             <div class="show-cta">
-              <a class="btn btn-primary" href="https://townofbridgewater.thundertix.com/events/270893">Get Bridgewater tickets &rarr;</a>
+              <a class="btn btn-primary" href="https://townofbridgewater.thundertix.com/performances/3296316/section/40801?event_id=270893">Get Bridgewater tickets &rarr;</a>
               <a class="btn btn-outline" href="blog/what-to-do-in-bridgewater-va.html">What to do in town</a>
             </div>
           </div>
@@ -656,12 +656,25 @@
     hideExpired(new Date());
     window.pqHideExpired = hideExpired;  // for testing: pqHideExpired(new Date(2026, 11, 20))
 
+    // "7:30pm", "3:00 PM" and "8 p.m." all become minutes past midnight, since
+    // the tour data writes times more than one way. Anything else is null.
+    function minutes(t) {
+      var m = /^\s*(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?\s*$/i.exec(t || '');
+      return m ? (m[1] % 12 + (m[3].toLowerCase() === 'p' ? 12 : 0)) * 60 + (+m[2] || 0) : null;
+    }
+
     // The ticket links in the markup are copies. Refresh them from the tour
-    // data by show date so a change made at /admin/ shows up here too.
+    // data so a change made at /admin/ shows up here too. Match on date AND
+    // start time: Jan 9 has two shows with two different links. No exact
+    // match means the link in the markup stays as it is.
     fetch('content/tour.json', { cache: 'no-store' }).then(getJSON).then(function (data) {
       var shows = (data && data.shows) || [];
       document.querySelectorAll('[data-show-date]').forEach(function (card) {
-        var show = shows.filter(function (s) { return s.date === card.getAttribute('data-show-date'); })[0];
+        var date = card.getAttribute('data-show-date');
+        var time = minutes(card.querySelector('.show-time').textContent);
+        var show = shows.filter(function (s) {
+          return s.date === date && time !== null && minutes(s.time) === time;
+        })[0];
         var a = card.querySelector('a');
         if (show && show.ticketUrl && a) a.href = show.ticketUrl;
       });
